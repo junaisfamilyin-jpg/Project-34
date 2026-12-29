@@ -121,9 +121,9 @@ class FilterApp:
         if not filename:
             return
         try:
+            data = np.fromfile(filename, np.uint8)
             # pylint: disable-next=no-member
-            photo = cv2.imdecode(np.fromfile(
-                filename, np.uint8), cv2.IMREAD_COLOR)
+            photo = cv2.imdecode(data, cv2.IMREAD_COLOR)
             if photo is None:
                 raise ValueError("Choose a readable image.")
         # pylint: disable-next=catching-non-exception
